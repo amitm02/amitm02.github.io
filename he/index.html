@@ -123,6 +123,10 @@ details p:last-child{margin-bottom:16px}
 .again{text-align:center}
 footer{padding:36px 0 46px;text-align:center;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
 footer p{margin:6px 0}
+.stores{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:center;align-items:flex-start}
+.store{display:flex;flex-direction:column;align-items:center}
+.cta-beta{font:inherit;font-size:21px;font-weight:800;line-height:1.6;cursor:pointer;direction:ltr}
+.beta-tag{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;font-size:14px;font-weight:800;vertical-align:3px;background:var(--ink);color:var(--gold);direction:rtl}
 .beta{max-width:620px;margin:6px auto 30px;padding:24px 22px;text-align:center;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .beta h2{margin:0 0 8px;font-size:clamp(22px,3.6vw,28px);color:var(--gold)}
 .beta p{margin:8px 0}
@@ -149,11 +153,19 @@ footer p{margin:6px 0}
   <h1 dir="ltr">Echo Isles Kids</h1>
   <p class="sub">אנגלית שמדברים בקול, מהדקה הראשונה</p>
   <ul class="tags"><li>מגיל 7</li><li>גם בלי אנגלית בכלל</li><li>כעשר דקות ביום</li></ul>
-  <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
-  <p class="under">ל־iPhone ול־iPad</p>
+  <div class="stores">
+    <div class="store">
+      <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
+      <p class="under">ל־iPhone ול־iPad</p>
+    </div>
+    <div class="store">
+      <button class="cta cta-beta" type="button" id="beta-open" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
+      <p class="under">ל־Android</p>
+    </div>
+  </div>
 </div>
 
-<section class="wrap" id="android" aria-labelledby="android-h">
+<section class="wrap" id="android" aria-labelledby="android-h" hidden>
   <div class="beta">
     <h2 id="android-h">יש לכם אנדרואיד? הצטרפו לגרסת הבטא</h2>
     <p><span dir="ltr">Echo Isles Kids</span> מגיעה גם לאנדרואיד. אנחנו מזמינים משפחות להצטרף לגרסת הבטא, בחינם, ולהיות מהראשונות לשחק בה.</p>
@@ -341,6 +353,10 @@ setInterval(function(){i=(i+1)%W.length;w.textContent=W[i][0];p.src="/img/word-"
 <script>
 // (Dec 19, 2026, Amit) the Android beta's sign-up: the address goes to the server's /api/beta (no key: the site holds none)
 (function(){
+  var open=document.getElementById('beta-open'),sec=document.getElementById('android');
+  function show(){sec.hidden=false;open.setAttribute('aria-expanded','true');sec.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('beta-email').focus({preventScroll:true})},400)}
+  open.addEventListener('click',show);
+  if(location.hash==='#android')show();
   var f=document.getElementById('beta-form'),e=document.getElementById('beta-email'),said=document.getElementById('beta-said'),b=f.querySelector('button');
   var THANKS='תודה! נשלח לכם את הקישור בקרוב.',OOPS='משהו השתבש. נסו שוב בעוד רגע.';
   f.addEventListener('submit',function(ev){
