@@ -159,7 +159,7 @@ footer p{margin:6px 0}
       <p class="under">ל־iPhone ול־iPad</p>
     </div>
     <div class="store">
-      <button class="cta cta-beta" type="button" id="beta-open" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
+      <button class="cta cta-beta beta-open" type="button" id="beta-open" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
       <p class="under">ל־Android</p>
     </div>
   </div>
@@ -322,7 +322,7 @@ footer p{margin:6px 0}
       <details><summary>למה פיתחנו את המשחק?</summary><p>אנחנו מתכננים טיול גדול וארוך מסביב לעולם. רצינו שהילדים שלנו לא יהיו תלויים בנו לגמרי: שיהיו קצת עצמאיים, ושיוכלו לדבר עם ילדים שהם פוגשים בדרך.</p><p>גילינו שלמרות שהם לומדים אנגלית בבית הספר ובכמה חוגים, הם לא יודעים באמת לתקשר באנגלית. בדקנו הרבה אפשרויות ולא מצאנו אחת טובה: האנגלית שלימדו הייתה תיאורטית מדי ולא פרקטית ליום־יום, והרבה מהן הרגישו לילדים "ילדותיות" מדי. הלימוד לא היה אפקטיבי, והם לא נהנו ולא רצו לבלות שם זמן.</p><p>אז חקרנו בעצמנו מה יהיה גם אפקטיבי וגם מהנה, ובנינו את המשחק יחד עם הילדים: הם היו חלק מרכזי ב"צוות המוצר". ראינו שהם באמת לומדים אנגלית, ולא פחות חשוב, שהם רוצים לשחק בו כל יום.</p></details>
       <details><summary>הילד צריך לדעת אנגלית?</summary><p>לא. המשחק מתחיל מהמשפט הראשון, וההוראות בעברית.</p></details>
       <details><summary>כמה זמן ביום?</summary><p>כעשר דקות.</p></details>
-      <details><summary>באיזה מכשיר משחקים?</summary><p>ב־iPhone וב־iPad. כמה ילדים יכולים לשחק באותו מכשיר, כל אחד עם ההתקדמות שלו.</p></details>
+      <details><summary>באיזה מכשיר משחקים?</summary><p>ב־iPhone, ב־iPad ובמכשירי אנדרואיד (בטא). כמה ילדים יכולים לשחק באותו מכשיר, כל אחד עם ההתקדמות שלו.</p></details>
       <details><summary>צריך לתת מייל?</summary><p>לא חובה. עם מייל מקבלים את העדכון היומי, ואפשר להמשיך במכשיר אחר.</p></details>
       <details><summary>מה נשמר על הילד?</summary><p>השם, הגיל וההתקדמות במשחק. הקלטות נשמרות רק אם הורה בחר בכך. הכול כתוב ב<a href="/privacy">מדיניות הפרטיות</a>, ואפשר למחוק הכול מתוך ההגדרות.</p></details>
       <details><summary>כמה זה עולה?</summary><p>ההורדה והמשחק בחינם.</p></details>
@@ -332,8 +332,16 @@ footer p{margin:6px 0}
 
 <section class="again" id="get">
   <div class="wrap">
-    <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
-    <p class="under">ל־iPhone ול־iPad</p>
+    <div class="stores">
+      <div class="store">
+        <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
+        <p class="under">ל־iPhone ול־iPad</p>
+      </div>
+      <div class="store">
+        <button class="cta cta-beta beta-open" type="button" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
+        <p class="under">ל־Android</p>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -353,9 +361,9 @@ setInterval(function(){i=(i+1)%W.length;w.textContent=W[i][0];p.src="/img/word-"
 <script>
 // (Dec 19, 2026, Amit) the Android beta's sign-up: the address goes to the server's /api/beta (no key: the site holds none)
 (function(){
-  var open=document.getElementById('beta-open'),sec=document.getElementById('android');
-  function show(){sec.hidden=false;open.setAttribute('aria-expanded','true');sec.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('beta-email').focus({preventScroll:true})},400)}
-  open.addEventListener('click',show);
+  var opens=document.querySelectorAll('.beta-open'),sec=document.getElementById('android');
+  function show(){sec.hidden=false;opens.forEach(function(o){o.setAttribute('aria-expanded','true')});sec.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('beta-email').focus({preventScroll:true})},400)}
+  opens.forEach(function(o){o.addEventListener('click',show)});
   if(location.hash==='#android')show();
   var f=document.getElementById('beta-form'),e=document.getElementById('beta-email'),said=document.getElementById('beta-said'),b=f.querySelector('button');
   var THANKS='תודה! נשלח לכם את הקישור בקרוב.',OOPS='משהו השתבש. נסו שוב בעוד רגע.';
