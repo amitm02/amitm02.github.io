@@ -123,6 +123,16 @@ details p:last-child{margin-bottom:16px}
 .again{text-align:center}
 footer{padding:36px 0 46px;text-align:center;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
 footer p{margin:6px 0}
+.beta{max-width:620px;margin:6px auto 30px;padding:24px 22px;text-align:center;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.beta h2{margin:0 0 8px;font-size:clamp(22px,3.6vw,28px);color:var(--gold)}
+.beta p{margin:8px 0}
+.beta form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 6px}
+.beta input{flex:1 1 240px;max-width:340px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.95);color:#123;font-size:18px;direction:ltr;text-align:left}
+.beta input:placeholder-shown{direction:rtl;text-align:right}
+.beta button{padding:13px 26px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;color:var(--ink);background:linear-gradient(#ffe9a6,var(--gold2));border:2px solid #fff0b8;box-shadow:0 4px 0 #7a4f10}
+.beta button:disabled{opacity:.6;cursor:default}
+.beta .small{font-size:15px;color:var(--muted)}
+.beta .said{font-weight:700;min-height:1.6em}
 </style>
 </head>
 <body>
@@ -142,6 +152,20 @@ footer p{margin:6px 0}
   <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
   <p class="under">ל־iPhone ול־iPad</p>
 </div>
+
+<section class="wrap" id="android" aria-labelledby="android-h">
+  <div class="beta">
+    <h2 id="android-h">יש לכם אנדרואיד? הצטרפו לגרסת הבטא</h2>
+    <p><span dir="ltr">Echo Isles Kids</span> מגיעה גם לאנדרואיד. אנחנו מזמינים משפחות להצטרף לגרסת הבטא, בחינם, ולהיות מהראשונות לשחק בה.</p>
+    <p>השאירו את כתובת הג׳ימייל שמחוברת לגוגל פליי בטלפון או בטאבלט של הילד, ונשלח לכם קישור להתקנה.</p>
+    <form id="beta-form" novalidate>
+      <input id="beta-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="כתובת ג׳ימייל" aria-label="כתובת ג׳ימייל">
+      <button type="submit">אני רוצה להצטרף</button>
+    </form>
+    <p class="said" id="beta-said" role="status" aria-live="polite"></p>
+    <p class="small">נשתמש במייל רק כדי לצרף אתכם לבטא ולשלוח לכם את הקישור.</p>
+  </div>
+</section>
 
 <main>
 <section id="what">
@@ -313,6 +337,22 @@ footer p{margin:6px 0}
 (function(){var W=[["an ice cream","icecream"],["water","water"],["fries","fries"]],i=0,f=document.querySelectorAll("#words figure"),w=document.getElementById("slot-word"),p=document.getElementById("slot-pic");
 if(!w||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 setInterval(function(){i=(i+1)%W.length;w.textContent=W[i][0];p.src="/img/word-"+W[i][1]+".webp";f.forEach(function(x,n){x.classList.toggle("on",n===i)})},1800)})();
+</script>
+<script>
+// (Dec 19, 2026, Amit) the Android beta's sign-up: the address goes to the server's /api/beta (no key: the site holds none)
+(function(){
+  var f=document.getElementById('beta-form'),e=document.getElementById('beta-email'),said=document.getElementById('beta-said'),b=f.querySelector('button');
+  var THANKS='תודה! נשלח לכם את הקישור בקרוב.',OOPS='משהו השתבש. נסו שוב בעוד רגע.';
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=(e.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){e.focus();e.reportValidity&&e.reportValidity();return}
+    b.disabled=true;said.textContent='';
+    fetch('https://mcmvdfcoyqmkksrwkaya.supabase.co/functions/v1/api/api/beta?forceFunctionRegion=ap-south-1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v})})
+      .then(function(r){if(!r.ok)throw 0;said.textContent=THANKS;f.style.display='none'})
+      .catch(function(){said.textContent=OOPS;b.disabled=false});
+  });
+})();
 </script>
 </body>
 </html>
