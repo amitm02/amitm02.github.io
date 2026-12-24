@@ -37,6 +37,9 @@ h1{margin:0;font-size:clamp(38px,7vw,60px);line-height:1.1;color:var(--gold);let
 .tags li{font-size:15px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .cta{display:inline-block;margin-top:24px;padding:15px 34px;border-radius:18px;font-size:21px;font-weight:800;text-decoration:none;color:var(--ink);background:linear-gradient(#ffe9a6,var(--gold2));border:2px solid #fff0b8;box-shadow:0 6px 0 #7a4f10,0 16px 28px rgba(0,0,0,.4)}
 .cta:active{transform:translateY(4px);box-shadow:0 2px 0 #7a4f10,0 8px 16px rgba(0,0,0,.4)}
+.cta .ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.4em;fill:currentColor}
+.cta-beta .beta-tag{margin:0 8px 0 0}
+.cta-beta .ico{margin:0 0 0 .4em}
 .under{margin:16px 0 0;font-size:15px;color:var(--muted)}
 section{padding:54px 0}
 h2{margin:0 0 14px;font-size:clamp(26px,4.4vw,36px);line-height:1.25;color:var(--gold)}
@@ -155,11 +158,11 @@ footer p{margin:6px 0}
   <ul class="tags"><li>מגיל 7</li><li>גם בלי אנגלית בכלל</li><li>כעשר דקות ביום</li></ul>
   <div class="stores">
     <div class="store">
-      <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
+      <a class="cta" href="https://apps.apple.com/il/app/id6837917181"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>להורדה ב־App Store</a>
       <p class="under">ל־iPhone ול־iPad</p>
     </div>
     <div class="store">
-      <button class="cta cta-beta beta-open" type="button" id="beta-open" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
+      <button class="cta cta-beta beta-open" type="button" id="beta-open" aria-controls="android" aria-expanded="false"><span class="beta-tag">בטא</span>Google Play<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 19a10.5 10.5 0 0 1 21 0zM7.2 13.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm9.6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/><path d="M6.9 10.4 4.7 6.6M17.1 10.4l2.2-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <p class="under">ל־Android</p>
     </div>
   </div>
@@ -322,6 +325,7 @@ footer p{margin:6px 0}
       <details><summary>למה פיתחנו את המשחק?</summary><p>אנחנו מתכננים טיול גדול וארוך מסביב לעולם. רצינו שהילדים שלנו לא יהיו תלויים בנו לגמרי: שיהיו קצת עצמאיים, ושיוכלו לדבר עם ילדים שהם פוגשים בדרך.</p><p>גילינו שלמרות שהם לומדים אנגלית בבית הספר ובכמה חוגים, הם לא יודעים באמת לתקשר באנגלית. בדקנו הרבה אפשרויות ולא מצאנו אחת טובה: האנגלית שלימדו הייתה תיאורטית מדי ולא פרקטית ליום־יום, והרבה מהן הרגישו לילדים "ילדותיות" מדי. הלימוד לא היה אפקטיבי, והם לא נהנו ולא רצו לבלות שם זמן.</p><p>אז חקרנו בעצמנו מה יהיה גם אפקטיבי וגם מהנה, ובנינו את המשחק יחד עם הילדים: הם היו חלק מרכזי ב"צוות המוצר". ראינו שהם באמת לומדים אנגלית, ולא פחות חשוב, שהם רוצים לשחק בו כל יום.</p></details>
       <details><summary>הילד צריך לדעת אנגלית?</summary><p>לא. המשחק מתחיל מהמשפט הראשון, וההוראות בעברית.</p></details>
       <details><summary>כמה זמן ביום?</summary><p>כעשר דקות.</p></details>
+      <details><summary>מה הכי חשוב כדי שזה יצליח?</summary><p>שהילד יתאמן כל יום. בסופו של דבר זה הדבר הכי חשוב: בלי חיכוך קבוע עם אנגלית שום דבר לא יעזור.</p><p>הכי פשוט לשאול אותו כל יום: "עשית היום אי חדש?" גם התקדמות לקראת אי חדש זה טוב.</p></details>
       <details><summary>באיזה מכשיר משחקים?</summary><p>ב־iPhone, ב־iPad ובמכשירי אנדרואיד (בטא). כמה ילדים יכולים לשחק באותו מכשיר, כל אחד עם ההתקדמות שלו.</p></details>
       <details><summary>צריך לתת מייל?</summary><p>לא חובה. עם מייל מקבלים את העדכון היומי, ואפשר להמשיך במכשיר אחר.</p></details>
       <details><summary>מה נשמר על הילד?</summary><p>השם, הגיל וההתקדמות במשחק. הקלטות נשמרות רק אם הורה בחר בכך. הכול כתוב ב<a href="/privacy">מדיניות הפרטיות</a>, ואפשר למחוק הכול מתוך ההגדרות.</p></details>
@@ -334,11 +338,11 @@ footer p{margin:6px 0}
   <div class="wrap">
     <div class="stores">
       <div class="store">
-        <a class="cta" href="https://apps.apple.com/il/app/id6837917181">להורדה ב־App Store</a>
+        <a class="cta" href="https://apps.apple.com/il/app/id6837917181"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>להורדה ב־App Store</a>
         <p class="under">ל־iPhone ול־iPad</p>
       </div>
       <div class="store">
-        <button class="cta cta-beta beta-open" type="button" aria-controls="android" aria-expanded="false">Google Play <span class="beta-tag">בטא</span></button>
+        <button class="cta cta-beta beta-open" type="button" aria-controls="android" aria-expanded="false"><span class="beta-tag">בטא</span>Google Play<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 19a10.5 10.5 0 0 1 21 0zM7.2 13.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm9.6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/><path d="M6.9 10.4 4.7 6.6M17.1 10.4l2.2-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
         <p class="under">ל־Android</p>
       </div>
     </div>
