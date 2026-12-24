@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Echo Isles Kids</title>
+</head>
+<body style="font:18px/1.6 Arial,sans-serif;text-align:center;padding:40px 16px;direction:ltr">
+<a id="go" href="https://echo-isles.com/he/#android">echo-isles.com</a>
+<script>
+// (Dec 24, 2026, Amit) the Android beta's mail links come here: ?c=<the sign-up's code>&s=<1 the Google Group that is
+// the test's tester list | 2 Play's page of the test>. The click is noted for that code (POST /api/beta/click, no key)
+// and the visitor goes on at once; the link on the page is the same place, for a browser with no script.
+(function(){
+  var q=new URLSearchParams(location.search),c=q.get('c')||'',s=q.get('s')==='1'?1:2;
+  var to=s===1?'https://groups.google.com/g/echo-isles-kids-beta':'https://play.google.com/apps/testing/com.echoisles.kids';
+  var a=document.getElementById('go');a.href=to;a.textContent=to;
+  var gone=false;function go(){if(!gone){gone=true;location.replace(to)}}
+  if(!/^[a-z0-9]{8,32}$/.test(c))return go();
+  setTimeout(go,1500);
+  try{fetch('https://mcmvdfcoyqmkksrwkaya.supabase.co/functions/v1/api/api/beta/click?forceFunctionRegion=ap-south-1',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({c:c,s:s})}).then(go,go)}catch(e){go()}
+})();
+</script>
+</body>
+</html>

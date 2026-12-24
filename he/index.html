@@ -140,6 +140,9 @@ footer p{margin:6px 0}
 .beta button:disabled{opacity:.6;cursor:default}
 .beta .small{font-size:15px;color:var(--muted)}
 .beta .said{font-weight:700;min-height:1.6em}
+.beta ol{margin:10px auto;padding-inline-start:26px;max-width:520px;text-align:start}
+.beta li{margin:10px 0}
+.beta a{color:var(--gold);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -173,11 +176,21 @@ footer p{margin:6px 0}
     <h2 id="android-h">יש לכם אנדרואיד? הצטרפו לגרסת הבטא</h2>
     <p><span dir="ltr">Echo Isles Kids</span> מגיעה גם לאנדרואיד. אנחנו מזמינים משפחות להצטרף לגרסת הבטא, בחינם, ולהיות מהראשונות לשחק בה.</p>
     <p>השאירו את כתובת הג׳ימייל שמחוברת לגוגל פליי בטלפון או בטאבלט של הילד, ונשלח לכם קישור להתקנה.</p>
+    <p>האפליקציה דורשת אנדרואיד 9 ומעלה במכשיר של הילד.</p>
+    <p class="said" id="beta-old" role="status" hidden>נראה שבמכשיר הזה יש גרסת אנדרואיד ישנה מדי למשחק. אם הילד ישחק במכשיר אחר, עם אנדרואיד 9 ומעלה, אפשר להירשם כרגיל.</p>
     <form id="beta-form" novalidate>
       <input id="beta-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="כתובת ג׳ימייל" aria-label="כתובת ג׳ימייל">
       <button type="submit">אני רוצה להצטרף</button>
     </form>
     <p class="said" id="beta-said" role="status" aria-live="polite"></p>
+    <div id="beta-steps" hidden>
+      <p>כדי להתקין, בטלפון או בטאבלט של הילד, מחוברים לחשבון הגוגל שאיתו נרשמתם:</p>
+      <ol>
+        <li>פתחו את הקישור הזה ולחצו "הצטרפות לקבוצה":<br><a href="https://groups.google.com/g/echo-isles-kids-beta" target="_blank" rel="noopener" dir="ltr">groups.google.com/g/echo-isles-kids-beta</a></li>
+        <li>פתחו את הקישור הזה ולחצו "להצטרף לבדיקה":<br><a href="https://play.google.com/apps/testing/com.echoisles.kids" target="_blank" rel="noopener" dir="ltr">play.google.com/apps/testing/com.echoisles.kids</a></li>
+        <li>אחרי כמה דקות, לחצו באותו עמוד על "להוריד מ־Google Play" והתקינו כרגיל.</li>
+      </ol>
+    </div>
     <p class="small">נשתמש במייל רק כדי לצרף אתכם לבטא ולשלוח לכם את הקישור.</p>
   </div>
 </section>
@@ -369,8 +382,19 @@ setInterval(function(){i=(i+1)%W.length;w.textContent=W[i][0];p.src="/img/word-"
   function show(){sec.hidden=false;opens.forEach(function(o){o.setAttribute('aria-expanded','true')});sec.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('beta-email').focus({preventScroll:true})},400)}
   opens.forEach(function(o){o.addEventListener('click',show)});
   if(location.hash==='#android')show();
+  // (Dec 24, 2026, Amit) an Android older than 9 can't run the app: say so beside the form, never block. Today's Chrome
+  // hides the version in its name ("Android 10; K"), so ask it; a browser that can't be asked still says it in its name.
+  (function(){
+    var old=document.getElementById('beta-old'),MIN=9;
+    function is(v){v=parseInt(v,10);if(v>0&&v<MIN)old.hidden=false}
+    try{
+      var d=navigator.userAgentData;
+      if(d&&d.getHighEntropyValues){if(d.platform==='Android')d.getHighEntropyValues(['platformVersion']).then(function(x){is(x.platformVersion)},function(){})}
+      else{var m=/Android (\d+)/.exec(navigator.userAgent||'');if(m)is(m[1])}
+    }catch(e){}
+  })();
   var f=document.getElementById('beta-form'),e=document.getElementById('beta-email'),said=document.getElementById('beta-said'),b=f.querySelector('button');
-  var THANKS='תודה! נשלח לכם את הקישור בקרוב.',OOPS='משהו השתבש. נסו שוב בעוד רגע.',GMAIL='אפשר להירשם רק עם כתובת ג׳ימייל.'; // (GMAIL: Amit's choice, Dec 20, 2026: Play takes a Google account only)
+  var THANKS='תודה! שלחנו לכם מייל עם הקישורים להתקנה.',OOPS='משהו השתבש. נסו שוב בעוד רגע.',GMAIL='אפשר להירשם רק עם כתובת ג׳ימייל.'; // (GMAIL: Amit's choice, Dec 20, 2026: Play takes a Google account only)
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     var v=(e.value||'').trim();
@@ -378,7 +402,7 @@ setInterval(function(){i=(i+1)%W.length;w.textContent=W[i][0];p.src="/img/word-"
     if(!/@(gmail|googlemail)\.com$/i.test(v)){said.textContent=GMAIL;e.focus();return}
     b.disabled=true;said.textContent='';
     fetch('https://mcmvdfcoyqmkksrwkaya.supabase.co/functions/v1/api/api/beta?forceFunctionRegion=ap-south-1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v})})
-      .then(function(r){if(!r.ok)throw 0;said.textContent=THANKS;f.style.display='none'})
+      .then(function(r){if(!r.ok)throw 0;said.textContent=THANKS;f.style.display='none';document.getElementById('beta-steps').hidden=false})
       .catch(function(){said.textContent=OOPS;b.disabled=false});
   });
 })();
